@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Reservar Vuelo</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="ventana grande">
+    <div class="barra-titulo">
+        <span>🎫</span> Reservar Vuelo
+    </div>
+    <div class="cuerpo">
+        <h2>Seleccioná tu vuelo</h2>
+
+        <div th:if="${error}" class="alerta alerta-error" th:text="${error}"></div>
+
+        <!-- PASO 1: Seleccionar ciudad (equivale al jCbDestinos del original) -->
+        <form method="get" th:action="@{/reservar}">
+            <div class="campo">
+                <label for="ciudadId">Destino</label>
+                <select id="ciudadId" name="ciudadId" onchange="this.form.submit()">
+                    <option value="">-- Seleccioná un destino --</option>
+                    <option th:each="c : ${ciudades}"
+                            th:value="${c.ciudadId}"
+                            th:text="${c.nombreCiudad}"
+                            th:selected="${c.ciudadId == ciudadSeleccionada}">
+                    </option>
+                </select>
+            </div>
+        </form>
+
+        <!-- PASO 2: Si hay vuelos disponibles, mostrar formulario completo -->
+        <div th:if="${vuelos != null}">
+            <div th:if="${#lists.isEmpty(vuelos)}">
+                <p class="texto-centro" style="color:#888; margin:16px 0;">
+                    No hay vuelos disponibles para este destino.
+                </p>
+            </div>
+
+            <form th:if="${!#lists.isEmpty(vuelos)}" method="post" th:action="@{/reservar}">
+
+                <!-- Lista de vuelos (equivale al jListVuelos del original) -->
+                <div class="campo">
+                    <label>Vuelos disponibles</label>
+                    <div class="lista-vuelos">
+                        <div th:each="v : ${vuelos}" class="vuelo-item">
+                            <input type="radio" name="vueloId" th:value="${v.vueloId}" required>
+                            <span>
+                                Vuelo <strong th:text="${v.numeroVuelo}"></strong>
+                                — <span th:text="${v.aerolinea.nombreAerolinea}"></span>
+                                — Fecha: <span th:text="${v.fecha}"></span>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Asiento (equivale al jCbAsiento del original) -->
+                <div class="campo">
+                    <label for="asiento">Asiento</label>
+                    <select id="asiento" name="asiento" required>
+                        <option value="">-- Seleccioná asiento --</option>
+                        <option value="A">A</option>
+                        <option value="B">B</option>
+                        <option value="C">C</option>
+                        <option value="D">D</option>
+                        <option value="E">E</option>
+                    </select>
+                </div>
+
+                <!-- Tarifa / Clase (equivale al jCbTarifa del original) -->
+                <div class="campo">
+                    <label for="clase">Tarifa</label>
+                    <select id="clase" name="clase" required>
+                        <option value="">-- Seleccioná tarifa --</option>
+                        <option value="BUSINESS">Business (+30%)</option>
+                        <option value="TURISTA">Turista (+5%)</option>
+                        <option value="ECONOMY">Economy (+15%)</option>
+                    </select>
+                </div>
+
+                <div class="botones">
+                    <button type="submit" class="btn btn-principal">Confirmar Reserva</button>
+                    <a th:href="@{/principal}">
+                        <button type="button" class="btn btn-secundario">Volver</button>
+                    </a>
+                </div>
+            </form>
+        </div>
+
+        <!-- Si no se seleccionó ciudad todavía -->
+        <div th:if="${vuelos == null}">
+            <div class="botones" style="margin-top:10px;">
+                <a th:href="@{/principal}">
+                    <button type="button" class="btn btn-secundario">Volver</button>
+                </a>
+            </div>
+        </div>
+
+    </div>
+</div>
+</body>
+</html>

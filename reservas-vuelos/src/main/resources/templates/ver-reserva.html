@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Mi Reserva - Reservas Vuelos</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="ventana grande">
+    <div class="barra-titulo">
+        <span>📋</span> Mi Reserva
+    </div>
+    <div class="cuerpo">
+        <h2>Detalle de la Reserva</h2>
+
+        <div th:if="${exito}" class="alerta alerta-exito" th:text="${exito}"></div>
+
+        <!-- Si no tiene reserva -->
+        <div th:if="${reserva == null}">
+            <p class="texto-centro" style="color:#888; margin: 20px 0;">
+                No tenés ninguna reserva activa.
+            </p>
+        </div>
+
+        <!-- Si tiene reserva (equivale al jTaFinal del original) -->
+        <div th:if="${reserva != null}" class="info-box">
+            <table style="width:100%; border-collapse:collapse;">
+                <tr>
+                    <td style="padding:5px 0; color:#555; font-weight:600; width:40%;">Usuario:</td>
+                    <td th:text="${usuario.nombrePersona + ' ' + usuario.apellidoPersona}"></td>
+                </tr>
+                <tr>
+                    <td style="padding:5px 0; color:#555; font-weight:600;">DNI:</td>
+                    <td th:text="${usuario.dniPersona}"></td>
+                </tr>
+                <tr th:if="${reserva.vuelo != null}">
+                    <td style="padding:5px 0; color:#555; font-weight:600;">Nº Vuelo:</td>
+                    <td th:text="${reserva.vuelo.numeroVuelo}"></td>
+                </tr>
+                <tr th:if="${reserva.vuelo != null}">
+                    <td style="padding:5px 0; color:#555; font-weight:600;">Origen:</td>
+                    <td th:text="${reserva.vuelo.aeropuerto.nombreAeropuerto}"></td>
+                </tr>
+                <tr th:if="${reserva.vuelo != null}">
+                    <td style="padding:5px 0; color:#555; font-weight:600;">Destino:</td>
+                    <td th:text="${reserva.vuelo.destino.nombreCiudad}"></td>
+                </tr>
+                <tr th:if="${reserva.vuelo != null}">
+                    <td style="padding:5px 0; color:#555; font-weight:600;">Aerolínea:</td>
+                    <td th:text="${reserva.vuelo.aerolinea.nombreAerolinea}"></td>
+                </tr>
+                <tr th:if="${reserva.vuelo != null}">
+                    <td style="padding:5px 0; color:#555; font-weight:600;">Piloto:</td>
+                    <td th:text="${reserva.vuelo.piloto.nombrePersona + ' ' + reserva.vuelo.piloto.apellidoPersona + ' (Nº ' + reserva.vuelo.piloto.numeroPiloto + ')'}"></td>
+                </tr>
+                <tr>
+                    <td style="padding:5px 0; color:#555; font-weight:600;">Asiento:</td>
+                    <td th:text="${reserva.asiento}"></td>
+                </tr>
+                <tr>
+                    <td style="padding:5px 0; color:#555; font-weight:600;">Clase:</td>
+                    <td th:text="${reserva.clase}"></td>
+                </tr>
+                <tr>
+                    <td style="padding:5px 0; color:#555; font-weight:600;">Precio final:</td>
+                    <td><strong th:text="'$' + ${reserva.precioFinal}"></strong></td>
+                </tr>
+                <tr>
+                    <td style="padding:5px 0; color:#555; font-weight:600;">Fecha reserva:</td>
+                    <td th:text="${reserva.fechaReserva}"></td>
+                </tr>
+                <tr>
+                    <td style="padding:5px 0; color:#555; font-weight:600;">Nº Reserva:</td>
+                    <td th:text="${reserva.numeroReserva}"></td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="botones" style="margin-top:20px;">
+            <a th:href="@{/principal}">
+                <button type="button" class="btn btn-secundario">Volver al Menú</button>
+            </a>
+        </div>
+    </div>
+</div>
+</body>
+</html>

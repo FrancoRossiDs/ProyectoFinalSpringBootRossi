@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Menú Principal - Reservas Vuelos</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="ventana">
+    <div class="barra-titulo">
+        <span>✈</span> Menú Principal
+    </div>
+    <div class="cuerpo">
+        <h2>Bienvenido/a, <span th:text="${nombre}">Usuario</span></h2>
+        <p class="texto-centro" style="margin-bottom:28px; color:#555;">
+            ¿Qué querés hacer?
+        </p>
+
+        <div class="botones" style="flex-direction: column;">
+            <a th:href="@{/reservar}">
+                <button class="btn btn-principal btn-grande" type="button">
+                    🎫 Hacer una Reserva
+                </button>
+            </a>
+            <a th:href="@{/ver-reserva}">
+                <button class="btn btn-secundario btn-grande" type="button">
+                    📋 Ver mi Reserva
+                </button>
+            </a>
+        </div>
+
+        <hr class="separador">
+        <p class="texto-centro">
+            <a th:href="@{/logout}">Cerrar sesión</a>
+        </p>
+    </div>
+</div>
+</body>
+</html>

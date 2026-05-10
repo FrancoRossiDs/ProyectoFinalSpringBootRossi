@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Sistema de Reservas de Vuelos</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="ventana">
+    <div class="barra-titulo">
+        <span>✈</span> Sistema de Reservas de Vuelos
+    </div>
+    <div class="cuerpo">
+        <h2>Bienvenido</h2>
+        <p class="texto-centro" style="margin-bottom:28px; color:#555;">
+            Sistema de gestión de reservas de vuelos
+        </p>
+        <div class="botones" style="flex-direction: column;">
+            <a th:href="@{/login}">
+                <button class="btn btn-principal btn-grande" type="button">
+                    🔑 Iniciar Sesión
+                </button>
+            </a>
+            <a th:href="@{/registro}">
+                <button class="btn btn-secundario btn-grande" type="button">
+                    📝 Registrarse
+                </button>
+            </a>
+        </div>
+    </div>
+</div>
+</body>
+</html>
